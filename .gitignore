@@ -2,23 +2,56 @@
 __pycache__/
 *.py[cod]
 .venv/
+venv/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
 *.egg-info/
+.ipynb_checkpoints/
 
 # Node
 node_modules/
 dist/
 *.tsbuildinfo
+npm-debug.log*
 
-# Env files (keep the .env.example templates)
+# Environment variables and credentials
 .env
 .env.*
 !.env.example
 
-# App data: the SQLite database
-server/data/
+# Application data - demo and real modes
+/server/data/
+/server/data_real/
+
+# SQLite databases and temporary database files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+
+# Generated railway datasets and reports
+/server/datasets/
+
+# Trained ML model artifacts
+*.joblib
+*.pkl
+*.pickle
+*.onnx
+
+# Runtime logs and temporary files
+*.log
+*.tmp
+
+# Test coverage
+.coverage
+.coverage.*
+htmlcov/
 
 # Editors / OS
 .vscode/
