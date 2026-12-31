@@ -1,9 +1,8 @@
 
-from pathlib import Path
 import argparse
+from pathlib import Path
 
 import duckdb
-
 
 # ==========================================
 # 1. CONFIGURATION

@@ -1,9 +1,9 @@
 
-from pathlib import Path
+import itertools
 import math
+from pathlib import Path
 
 import pandas as pd
-
 
 # ==========================================
 # 1. CONFIGURATION
@@ -367,9 +367,7 @@ for run_date, journey in train.groupby(
         journey.to_dict("records")
     )
 
-    for first, second in zip(
-        rows[:-1], rows[1:]
-    ):
+    for first, second in itertools.pairwise(rows):
 
         start = first["station_code"]
 

@@ -1,12 +1,11 @@
 
-from pathlib import Path
 import argparse
 import json
 from collections import Counter
+from pathlib import Path
 
 import duckdb
 import pandas as pd
-
 
 # ==========================================
 # 1. CONFIGURATION

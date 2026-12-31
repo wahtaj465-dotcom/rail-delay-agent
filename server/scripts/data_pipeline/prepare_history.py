@@ -6,7 +6,6 @@ from pathlib import Path
 
 import pandas as pd
 
-
 # ============================================================
 # 1. PATH CONFIGURATION
 # ============================================================
@@ -15,13 +14,12 @@ SERVER_ROOT = Path(__file__).resolve().parents[2]
 
 sys.path.insert(0, str(SERVER_ROOT))
 
-from app.core.catalog import Network
 from app.analysis.dataset import (
     RAW_COLUMNS,
-    read_history_csv,
     parse_raw,
+    read_history_csv,
 )
-
+from app.core.catalog import Network
 
 DATASETS = SERVER_ROOT / "datasets"
 PROCESSED_DIR = DATASETS / "processed"

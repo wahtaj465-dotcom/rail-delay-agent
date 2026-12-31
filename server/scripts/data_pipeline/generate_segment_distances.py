@@ -1,10 +1,9 @@
 
-from pathlib import Path
-import math
 import json
+import math
+from pathlib import Path
 
 import pandas as pd
-
 
 # ==========================================
 # 1. CONFIGURATION
@@ -771,7 +770,7 @@ history_enriched["scheduled_geodesic_speed_kmph"] = [
 
         history_enriched[
             "scheduled_duration_min"
-        ]
+        ], strict=False
     )
 ]
 
@@ -873,9 +872,7 @@ if not suspicious.empty:
 
         suspicious[
 
-            display_columns
-
-            + ["geographical_review_reason"]
+            [*display_columns, "geographical_review_reason"]
 
         ].to_string(index=False)
     )

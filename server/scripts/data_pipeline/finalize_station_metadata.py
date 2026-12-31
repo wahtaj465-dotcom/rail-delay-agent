@@ -1,8 +1,8 @@
 
-from pathlib import Path
 import math
-import pandas as pd
+from pathlib import Path
 
+import pandas as pd
 
 # ==========================================
 # 1. CONFIGURATION
@@ -364,7 +364,7 @@ registry["coordinates_valid"] = [
 
         registry["latitude"],
 
-        registry["longitude"]
+        registry["longitude"], strict=False
     )
 ]
 

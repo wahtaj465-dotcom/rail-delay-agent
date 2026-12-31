@@ -1,14 +1,13 @@
-
+import hashlib
+import itertools
 import json
 import math
-import hashlib
 import sys
 from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
 
 import pandas as pd
-
 
 # ============================================================
 # 1. PATH CONFIGURATION
@@ -18,9 +17,8 @@ SERVER_ROOT = Path(__file__).resolve().parents[2]
 
 sys.path.insert(0, str(SERVER_ROOT))
 
-from app.core.catalog import Network
 from app.analysis.predict import scheduled_times
-
+from app.core.catalog import Network
 
 METADATA_DIR = SERVER_ROOT / "datasets" / "metadata"
 REPORT_DIR = SERVER_ROOT / "datasets" / "reports"
@@ -275,7 +273,10 @@ for _, row in stations_df.iterrows():
     station_names[name.casefold()].append(code)
 
     
-    if (is_true(row.get("metadata_review_required", False))or clean_text(row.get("recovery_status"))== "provisionally_recovered"):
+    if (
+        is_true(row.get("metadata_review_required", False))
+        or clean_text(row.get("recovery_status")) == "provisionally_recovered"
+    ):
         provisional_station_codes.add(code)
 
 
@@ -466,10 +467,7 @@ for _, row in trains_df.sort_values(
         "stations": station_codes
     })
 
-    for a, b in zip(
-        station_codes[:-1],
-        station_codes[1:]
-    ):
+    for a, b in itertools.pairwise(station_codes):
         required_segments.add((a, b))
 
     train_validation_records.append({
@@ -510,7 +508,8 @@ print("\nValidating segment coverage...")
 available_segments = set(
     zip(
         segments_df["from_station"],
-        segments_df["to_station"]
+        segments_df["to_station"],
+        strict=False,
     )
 )
 
@@ -637,7 +636,8 @@ for train in validated_network.trains:
 
     for (_, source_row), times in zip(
         reference.iterrows(),
-        calculated
+        calculated,
+        strict=False,
     ):
 
         actual_arrival, actual_departure = times

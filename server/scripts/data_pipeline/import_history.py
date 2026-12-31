@@ -8,7 +8,6 @@ from pathlib import Path
 import pandas as pd
 from sqlalchemy import func, select, text
 
-
 # ============================================================
 # 1. PROJECT PATHS
 # ============================================================
@@ -19,7 +18,7 @@ sys.path.insert(0, str(SERVER_ROOT))
 
 from app.analysis.dataset import RAW_COLUMNS, read_history_csv
 from app.core.catalog import Network
-from app.db.models import RunStop, LiveEvent
+from app.db.models import LiveEvent, RunStop
 from app.db.session import (
     build_engine,
     build_session_factory,
@@ -27,7 +26,6 @@ from app.db.session import (
     session_scope,
 )
 from app.services.history import HistoryService
-
 
 DATASETS_DIR = SERVER_ROOT / "datasets"
 PROCESSED_DIR = DATASETS_DIR / "processed"
@@ -240,7 +238,7 @@ def load_history(network: Network) -> pd.DataFrame:
     )
 
     require(
-        not frame[KEY_COLUMNS + ["station"]].isna().any().any(),
+        not frame[[*KEY_COLUMNS, "station"]].isna().any().any(),
         "Missing historical identifiers",
     )
 

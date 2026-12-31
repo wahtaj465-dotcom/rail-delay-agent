@@ -1,11 +1,10 @@
 
-from pathlib import Path
-from collections import Counter
 import argparse
+from collections import Counter
+from pathlib import Path
 
 import duckdb
 import pyarrow.parquet as pq
-
 
 # ==========================================
 # 1. DATASET LOCATION
