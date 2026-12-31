@@ -83,3 +83,60 @@ Historical coverage: 7 October 2026 to 26 December 2026.
 Phase 1A through Phase 1F completed.
 
 Next milestone: isolated SQLite database integration, followed by real historical model training and backend integration.
+
+
+Phase 1G: Real Historical Database Integration
+
+Successfully integrated the validated real railway historical dataset into an isolated SQLite database using the existing SQLAlchemy models and historical import service.
+
+Database Validation Results
+
+Historical stop records: 30,999
+
+Historical journeys: 2,249
+
+Unique trains: 30
+
+Unique stations: 269
+
+Actual arrival observations: 28,448
+
+Actual departure observations: 28,438
+
+Duplicate records: 0
+
+Unknown records: 0
+
+Foreign key violations: 0
+
+Simulated live events: 0
+
+Repeat import insertions: 0
+
+Database size: 6,361,088 bytes
+
+SQLite integrity check: Passed
+
+Exact record-by-record comparison: Passed
+
+Original demo database checksum verification: Passed
+
+The real historical database is stored separately at server/data_real/rail.db.
+
+The database import process is idempotent for the validated pilot dataset and preserves missing timestamps without artificial imputation.
+
+Generated Validation Reports
+
+database_import_summary.csv
+
+database_train_summary.csv
+
+database_validation.json
+
+Implementation Status
+
+Phase 1A through Phase 1G completed.
+
+Next milestone: Phase 1H — Real historical model training, chronological evaluation and baseline comparison.
+
+Live railway API integration, automated retraining and weather integration remain pending.
