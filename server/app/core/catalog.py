@@ -213,16 +213,43 @@ def _read_json(path: Path) -> dict:
     return data
 
 
-class Catalog:
-    """Everything editorial, read from ``config_dir``. Cheap to rebuild; files are small."""
 
-    def __init__(self, config_dir: Path) -> None:
+class Catalog:
+    """Load network, analysis and chat configuration for an operating mode."""
+
+    def __init__(
+        self,
+        config_dir: Path,
+        *,
+        network_filename: str = "network.json",
+        analysis_filename: str = "analysis.json",
+    ) -> None:
         self.config_dir = config_dir
-        self.network = Network.model_validate(_read_json(config_dir / "network.json"))
-        self.analysis = AnalysisConfig.model_validate(_read_json(config_dir / "analysis.json"))
-        self.chat = ChatConfig.model_validate(_read_json(config_dir / "chat.json"))
+
+        self.network_filename = network_filename
+        self.analysis_filename = analysis_filename
+
+        self.network_path = config_dir / network_filename
+        self.analysis_path = config_dir / analysis_filename
+        self.chat_path = config_dir / "chat.json"
+
+        self.network = Network.model_validate(
+            _read_json(self.network_path)
+        )
+
+        self.analysis = AnalysisConfig.model_validate(
+            _read_json(self.analysis_path)
+        )
+
+        self.chat = ChatConfig.model_validate(
+            _read_json(self.chat_path)
+        )
 
     def reload_analysis(self) -> AnalysisConfig:
-        """Re-read ``analysis.json`` (each rebuild picks up threshold edits)."""
-        self.analysis = AnalysisConfig.model_validate(_read_json(self.config_dir / "analysis.json"))
+        """Reload the analysis configuration selected for this catalog."""
+
+        self.analysis = AnalysisConfig.model_validate(
+            _read_json(self.analysis_path)
+        )
+
         return self.analysis

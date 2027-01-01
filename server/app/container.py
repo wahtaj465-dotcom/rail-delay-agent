@@ -59,10 +59,17 @@ def build_source(settings: Settings, catalog: Catalog) -> LiveSource:
     return SimulatedLiveSource(settings.samples_dir / REPLAY_FILE, clock)
 
 
+
 def build_container(
     settings: Settings, llm: LLMClient | None = None, source: LiveSource | None = None
 ) -> Container:
     """Create folders, the schema, the LLM client, the live source and the services."""
+    # Temporary safety guard during historical backend integration.
+    if settings.is_historical:
+        raise RuntimeError(
+            "Historical backend integration is not enabled yet. "
+            "Complete Phase 1I before starting historical mode."
+        )
     settings.data_dir.mkdir(parents=True, exist_ok=True)
     catalog = Catalog(settings.config_dir)
 
